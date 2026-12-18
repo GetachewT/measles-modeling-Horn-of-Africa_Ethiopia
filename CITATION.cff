@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Measles Modeling"
+type: software
+authors:
+  - family-names: "Tilahun"
+    given-names: "Getachew"
+version: 0.1.0
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/YOUR-USERNAME/measles-modeling"
+abstract: "R code for deterministic, stochastic and age-structured SEIR models of measles, with fitting to case data and vaccination scenarios."
+keywords:
+  - measles
+  - SEIR
+  - infectious disease modeling
+  - vaccination

@@ -1,0 +1,27 @@
+---
+title: "Data exploration"
+format: html
+---
+
+```{r}
+#| label: setup
+#| message: false
+source(here::here("scripts", "_setup.R"))
+weekly <- read.csv(here::here("data", "processed", "weekly_cases.csv"))
+```
+
+## Weekly cases
+
+```{r}
+#| label: weekly-plot
+ggplot2::ggplot(weekly, ggplot2::aes(week, cases)) +
+  ggplot2::geom_col(fill = "grey60") +
+  ggplot2::labs(x = "Week", y = "Cases") +
+  ggplot2::theme_minimal()
+```
+
+```{r}
+#| label: summary
+summary(weekly$cases)
+if (isTRUE(all(weekly$synthetic))) message("These are synthetic demo data.")
+```

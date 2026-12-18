@@ -1,0 +1,35 @@
+# Vaccination / intervention scenarios
+# -----------------------------------------------------------------------------
+
+# Single-population scenarios (deterministic SEIR)
+scenarios:
+  no_vaccination:
+    coverage: 0.00
+    label: "No vaccination"
+  low_coverage:
+    coverage: 0.60
+    label: "60% coverage"
+  current_coverage:
+    coverage: 0.85
+    label: "85% coverage"
+  high_coverage:
+    coverage: 0.95
+    label: "95% coverage"
+  elimination_target:
+    coverage: 0.99
+    label: "99% coverage"
+
+# Coverage sweep used to find the vaccination level that prevents outbreaks
+coverage_sweep:
+  from: 0.50
+  to: 0.99
+  by: 0.01
+  stochastic_by: 0.05          # coarser grid for the (slower) stochastic sweep
+
+# Age-structured scenarios: immune fraction for each age group
+# (same order as age_structured$groups in parameters.yml)
+age_scenarios:
+  baseline:        [0.80, 0.85, 0.80, 0.95]
+  child_campaign:  [0.95, 0.95, 0.80, 0.95]
+  adult_campaign:  [0.80, 0.85, 0.95, 0.95]
+  all_ages_95:     [0.95, 0.95, 0.95, 0.95]

@@ -1,0 +1,35 @@
+---
+title: "Comparing the models"
+format: html
+---
+
+```{r}
+#| label: setup
+#| message: false
+source(here::here("scripts", "_setup.R"))
+params <- seir_params(cfg)
+```
+
+## Deterministic vs stochastic
+
+```{r}
+#| label: det-vs-stoch
+init <- seir_init(cfg, population = cfg$stochastic$population)
+det  <- run_seir(params, init, cfg$simulation$days)
+ens  <- run_stochastic_ensemble(params, init, cfg$simulation$days,
+                                n_runs = cfg$stochastic$n_runs, seed = cfg$seed)
+plot_stochastic(ens$sims, det_sol = det)
+```
+
+Probability of a major outbreak across runs: `r round(mean(ens$summary$major), 2)`
+
+## Age-structured
+
+```{r}
+#| label: age
+p   <- age_params(cfg)
+ini <- age_init(cfg, p)
+sol <- run_seir_age(p, ini, cfg$simulation$days)
+plot_age(sol$long, "I")
+age_final_size(p, ini, sol$wide)
+```

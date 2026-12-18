@@ -1,0 +1,67 @@
+# Measles modeling parameters
+# -----------------------------------------------------------------------------
+# NOTE: values are typical literature values used for illustration.
+# Verify each one against your own sources and add citations before publishing.
+# -----------------------------------------------------------------------------
+
+seed: 2026
+population: 1000000            # population for the deterministic and age-structured models
+
+disease:
+  R0: 15                       # basic reproduction number (commonly cited range ~12-18)
+  latent_period_days: 10       # infection -> becoming infectious
+  infectious_period_days: 8    # duration of infectiousness
+
+vaccination:
+  coverage: 0.90               # fraction of the population vaccinated at the start
+  efficacy: 0.97               # vaccine effectiveness (fraction of vaccinated who are protected)
+
+initial:
+  exposed: 0
+  infectious: 10
+
+simulation:
+  days: 365
+
+# ---- Stochastic model --------------------------------------------------------
+stochastic:
+  population: 100000           # smaller population keeps stochastic runs fast
+  n_runs: 100
+  major_outbreak_threshold: 50 # total cases above which a run counts as a major outbreak
+
+# ---- Age-structured model ----------------------------------------------------
+# The contact matrix below is ILLUSTRATIVE ONLY (average daily contacts of a person
+# in the row group with people in the column group). Replace it with a matrix for your
+# setting, e.g. from the POLYMOD study, the socialmixr package, or local contact surveys.
+age_structured:
+  groups: ["0-4", "5-14", "15-49", "50+"]
+  population_fraction: [0.14, 0.25, 0.47, 0.14]
+  contact_matrix:
+    - [6.0, 3.0, 4.0, 1.0]
+    - [3.0, 14.0, 5.0, 1.0]
+    - [3.0, 3.0, 9.0, 2.0]
+    - [2.0, 1.0, 5.0, 5.0]
+  # Immune fraction at the start by age group (vaccination coverage; add natural
+  # immunity for older groups if appropriate for your setting).
+  coverage: [0.80, 0.85, 0.80, 0.95]
+  seed_group: 3                # index of the group where the first infectious people appear
+
+# ---- Fitting to real case data ----------------------------------------------
+fitting:
+  data_file: "data/raw/measles_cases.csv"   # columns: date (YYYY-MM-DD), cases
+  population: 200000           # population of the area the case data come from
+  coverage: 0.50               # immune fraction (vaccination) at the start of the outbreak
+  dispersion: 20               # negative binomial size parameter (smaller = more noise)
+  R0_bounds: [2, 25]
+  I0_bounds: [1, 500]
+  reporting_bounds: [0.01, 0.99]
+  start:                       # starting values for the optimizer
+    R0: 10
+    I0: 10
+    reporting: 0.2
+  synthetic:                   # used ONLY when no real data file exists (demo mode)
+    weeks: 30
+    R0: 14
+    I0: 5
+    reporting: 0.25
+    seed: 123

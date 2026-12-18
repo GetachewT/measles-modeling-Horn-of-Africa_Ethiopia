@@ -1,0 +1,36 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rcheck/
+.httr-oauth
+
+# renv (commit renv.lock, not the library)
+renv/library/
+renv/local/
+renv/cellar/
+renv/lock/
+renv/python/
+renv/sandbox/
+renv/staging/
+
+# Quarto / R Markdown build files
+*_cache/
+*_files/
+/.quarto/
+*.html
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data: keep the folders, not the (possibly sensitive) files
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+
+# Large or regenerable model outputs
+results/model_outputs/*
+!results/model_outputs/.gitkeep
